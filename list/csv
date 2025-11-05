@@ -1,0 +1,13 @@
+import csv 
+data = [
+    ["Name", "Age", "Marks"],
+    ["Alice", "22", "85"],
+    ["Bob", "23", "90"],
+    ["Charlie", "21", "88"]
+]
+
+with open('data.csv', 'w', newline='') as file:
+    writer = csv.writer(file)
+    writer.writerows(data)
+
+print("data.csv file created successfully!")

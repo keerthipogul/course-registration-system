@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student-Course Timetable</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin: auto;
+            background: white;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student-Course Timetable</h2>
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Seats</th>
+            <th>Prerequisite</th>
+        </tr>
+        {% for entry in timetable %}
+        <tr>
+            <td>{{ entry.student_name }}</td>
+            <td>{{ entry.course_name }}</td>
+            <td>{{ entry.credits }}</td>
+            <td>{{ entry.seats }}</td>
+            <td>{{ entry.prerequisite }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

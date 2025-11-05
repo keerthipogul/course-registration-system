@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+
+# Data
+categories = ['Rent', 'Groceries', 'Transportation', 'Utilities', 'Entertainment']
+amounts = [10000, 4000, 2000, 1500, 2500]
+
+# Create pie chart
+plt.pie(amounts, labels=categories, autopct='%1.1f%%',  # Show percentage
+        colors=['gold', 'lightgreen', 'skyblue', 'lightcoral', 'orange'], 
+        startangle=90, 
+        shadow=True)
+
+# Add title
+plt.title("Monthly Budget Allocation")
+
+# Equal aspect ratio ensures pie is drawn as a circle
+plt.axis('equal')
+
+# Show plot
+plt.show()
+

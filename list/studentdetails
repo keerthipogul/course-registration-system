@@ -1,0 +1,23 @@
+class Student:
+    def __init__(self, rollno, name, cls):
+        self.rollno = rollno
+        self.name = name
+        self.cls = cls
+
+    def display(self):
+        print("\n--- Student Details ---")
+        print("Roll Number :", self.rollno)
+        print("Name        :", self.name)
+        print("Class       :", self.cls)
+
+
+# Taking input from the user
+rollno = input("Enter Roll Number: ")
+name = input("Enter Name: ")
+cls = input("Enter Class: ")
+
+# Creating object
+student1 = Student(rollno, name, cls)
+
+# Displaying details
+student1.display()

@@ -1,0 +1,21 @@
+from collections import deque
+
+def topologicalSort(V, adj):
+    in_degree = [0] * V
+    for u in range(V):
+        for v in adj[u]:
+            in_degree[v] += 1
+
+    queue = deque([i for i in range(V) if in_degree[i] == 0])
+    topologicsort = []
+
+    while queue:
+        u = queue.popleft()        
+        topologicsort.append(u)
+        for v in adj[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                queue.append(v)
+
+    return topologicsort
+

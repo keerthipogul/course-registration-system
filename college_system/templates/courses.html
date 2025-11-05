@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Available Courses</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; padding: 30px; }
+    table { border-collapse: collapse; width: 70%; background: white; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background-color: #007BFF; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Available Courses</h1>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Course Name</th>
+      <th>Instructor</th>
+      <th>Credits</th>
+    </tr>
+    {% for course in courses %}
+    <tr>
+      <td>{{ course.id }}</td>
+      <td>{{ course.name }}</td>
+      <td>{{ course.instructor }}</td>
+      <td>{{ course.credits }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses List</title>
+</head>
+<body>
+    <h1>All Courses</h1>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Credits</th>
+            <th>Seats Available</th>
+            <th>Prerequisite</th>
+        </tr>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.course_id }}</td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.credits }}</td>
+            <td>{{ course.seats }}</td>
+            <td>{{ course.prerequisite }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

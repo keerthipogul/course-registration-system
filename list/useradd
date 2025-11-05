@@ -1,0 +1,26 @@
+
+# Step 1: Create an empty dictionary
+users = {}
+
+# Step 2: Get number of users
+n = int(input("Enter number of users: "))
+
+# Step 3: Take user details
+for i in range(n):
+    uid = input(f"\nEnter User ID for user {i+1}: ")
+    name = input("Enter User Name: ")
+    age = int(input("Enter User Age: "))
+
+    # Store in dictionary
+    users[uid] = {"name": name, "age": age}
+
+# Step 4: Search user by id
+search_id = input("\nEnter a User ID to search details: ")
+
+if search_id in users:
+    print("\nUser Found!")
+    print("User ID   :", search_id)
+    print("User Name :", users[search_id]["name"])
+    print("User Age  :", users[search_id]["age"])
+else:
+    print("\nUser ID not found in records.")

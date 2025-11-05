@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Registration</title>
+</head>
+<body>
+    <h1>Register Student for a Course</h1>
+    
+    <form method="POST">
+        <label>Select Student:</label>
+        <select name="student_id">
+            {% for student in students %}
+                <option value="{{ student.student_id }}">{{ student.name }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        
+        <label>Select Course:</label>
+        <select name="course_id">
+            {% for course in courses %}
+                <option value="{{ course.course_id }}">{{ course.name }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        
+        <input type="submit" value="Register">
+    </form>
+    
+    <h2>Registered Students:</h2>
+    <ul>
+        {% for reg in registrations %}
+            <li>{{ reg.student_name }} → {{ reg.course_name }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
